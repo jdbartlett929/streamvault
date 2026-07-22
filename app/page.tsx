@@ -13,6 +13,7 @@ type Movie = {
   tag: string;
   description: string;
   accent: string;
+  poster: string;
 };
 
 const movies: Movie[] = [
@@ -28,6 +29,8 @@ const movies: Movie[] = [
     description:
       "A former intelligence analyst uncovers a hidden cyber operation before it shuts down an entire city.",
     accent: "from-red-600 via-rose-500 to-orange-400",
+    poster:
+      "https://images.unsplash.com/photo-1518709268805-4e9042af2176?auto=format&fit=crop&w=900&q=80",
   },
   {
     id: 2,
@@ -41,6 +44,8 @@ const movies: Movie[] = [
     description:
       "In a futuristic city powered by artificial intelligence, one programmer discovers the system is watching everyone.",
     accent: "from-cyan-500 via-blue-600 to-violet-700",
+    poster:
+      "https://images.unsplash.com/photo-1535223289827-42f1e9919769?auto=format&fit=crop&w=900&q=80",
   },
   {
     id: 3,
@@ -54,6 +59,8 @@ const movies: Movie[] = [
     description:
       "A mysterious emergency broadcast sends a group of strangers on a race to stop a national disaster.",
     accent: "from-yellow-400 via-orange-500 to-red-700",
+    poster:
+      "https://images.unsplash.com/photo-1500530855697-b586d89ba3ee?auto=format&fit=crop&w=900&q=80",
   },
   {
     id: 4,
@@ -67,6 +74,8 @@ const movies: Movie[] = [
     description:
       "A crew on Mars must survive after their base loses contact with Earth during a solar storm.",
     accent: "from-purple-500 via-fuchsia-600 to-pink-600",
+    poster:
+      "https://images.unsplash.com/photo-1465101046530-73398c7f28ca?auto=format&fit=crop&w=900&q=80",
   },
   {
     id: 5,
@@ -80,6 +89,8 @@ const movies: Movie[] = [
     description:
       "A young developer traces a ransomware attack and finds a threat larger than anyone expected.",
     accent: "from-emerald-400 via-teal-500 to-cyan-600",
+    poster:
+      "https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?auto=format&fit=crop&w=900&q=80",
   },
   {
     id: 6,
@@ -93,6 +104,8 @@ const movies: Movie[] = [
     description:
       "A getaway driver has one night to clear his name before the city closes in around him.",
     accent: "from-zinc-500 via-neutral-700 to-black",
+    poster:
+      "https://images.unsplash.com/photo-1485846234645-a62644f84728?auto=format&fit=crop&w=900&q=80",
   },
   {
     id: 7,
@@ -106,6 +119,8 @@ const movies: Movie[] = [
     description:
       "A rescue pilot travels beyond the moon to recover a lost research crew.",
     accent: "from-indigo-500 via-blue-700 to-slate-950",
+    poster:
+      "https://images.unsplash.com/photo-1517602302552-471fe67acf66?auto=format&fit=crop&w=900&q=80",
   },
   {
     id: 8,
@@ -119,6 +134,8 @@ const movies: Movie[] = [
     description:
       "A security team has sixty minutes to stop a breach that could expose millions of people.",
     accent: "from-red-700 via-black to-zinc-900",
+    poster:
+      "https://images.unsplash.com/photo-1516280440614-37939bbacd81?auto=format&fit=crop&w=900&q=80",
   },
 ];
 
@@ -224,8 +241,15 @@ export default function Home() {
 
           <div className="hidden lg:block">
             <div className="relative rounded-[2rem] border border-white/20 bg-black/35 p-5 shadow-2xl backdrop-blur-xl">
-              <div className={`h-[430px] rounded-[1.5rem] bg-gradient-to-br ${featured.accent} p-8`}>
-                <div className="flex h-full flex-col justify-between">
+              <div className="relative h-[430px] overflow-hidden rounded-[1.5rem] p-8">
+                <img
+                  src={featured.poster}
+                  alt={`${featured.title} cover`}
+                  className="absolute inset-0 h-full w-full object-cover"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black via-black/40 to-transparent" />
+
+                <div className="relative z-10 flex h-full flex-col justify-between">
                   <div className="flex justify-between">
                     <span className="rounded-full bg-black/40 px-4 py-2 text-sm font-bold">
                       {featured.tag}
@@ -384,10 +408,16 @@ function MovieCard({
 }) {
   return (
     <article className="group overflow-hidden rounded-2xl border border-white/10 bg-zinc-950 shadow-xl transition duration-300 hover:-translate-y-2 hover:border-red-500/60">
-      <div className={`relative h-64 bg-gradient-to-br ${movie.accent} p-5`}>
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(255,255,255,0.25),transparent_25%),linear-gradient(to_top,rgba(0,0,0,0.75),transparent)]" />
+      <div className="relative h-72 overflow-hidden bg-zinc-900">
+        <img
+          src={movie.poster}
+          alt={`${movie.title} cover`}
+          className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-110"
+        />
 
-        <div className="relative z-10 flex h-full flex-col justify-between">
+        <div className="absolute inset-0 bg-gradient-to-t from-black via-black/35 to-transparent" />
+
+        <div className="relative z-10 flex h-full flex-col justify-between p-5">
           <div className="flex justify-between">
             <span className="rounded-full bg-black/45 px-3 py-1 text-xs font-bold">
               {movie.tag}
